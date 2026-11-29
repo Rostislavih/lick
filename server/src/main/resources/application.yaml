@@ -9,3 +9,9 @@ db:
   url: "$DB_URL:jdbc:postgresql://localhost:5433/lick"
   user: "$DB_USER:lick"
   password: "$DB_PASSWORD:lick"
+
+jwt:
+  secret: "$JWT_SECRET:dev-secret-do-not-use-in-prod-0000"   # на проде — свой, из .env
+  issuer: "$JWT_ISSUER:lick-local"                           # lick-prod + дев-секрет = сервер не стартует
+  accessTtlMinutes: "$JWT_ACCESS_TTL_MINUTES:15"
+  refreshTtlDays: "$JWT_REFRESH_TTL_DAYS:30"
