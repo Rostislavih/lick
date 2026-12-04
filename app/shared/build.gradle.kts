@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kotlinSerialization)
 }
 
 kotlin {
@@ -48,6 +49,14 @@ kotlin {
         }
         commonMain.dependencies {
             api(project(":core"))
+            implementation(project(":app:data"))
+            implementation(project(":app:feature:auth"))
+            implementation(project(":app:feature:chatlist"))
+            implementation(project(":app:feature:chat"))
+            implementation(libs.navigation.compose)
+            implementation(project.dependencies.platform(libs.koin.bom))
+            implementation(libs.koin.core)
+            implementation(libs.koin.composeViewmodel)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)

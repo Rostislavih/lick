@@ -1,0 +1,12 @@
+-- Курсоры синхронизации (например, последний полученный event id).
+-- Остальная схема (chats, messages, outbox) — задача волны 1B.
+CREATE TABLE sync_state (
+    name TEXT NOT NULL PRIMARY KEY,
+    state TEXT NOT NULL
+);
+
+get:
+SELECT state FROM sync_state WHERE name = ?;
+
+put:
+INSERT OR REPLACE INTO sync_state(name, state) VALUES (?, ?);
