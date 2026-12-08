@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_username">Логин</string>
+    <string name="auth_password">Пароль</string>
+    <string name="auth_login">Войти</string>
+    <string name="auth_logging_in">Входим…</string>
+
+    <string name="auth_error_invalid_credentials">Неверный логин или пароль</string>
+    <string name="auth_error_username_taken">Логин уже занят</string>
+    <string name="auth_error_invalid_input">Проверьте логин и пароль</string>
+    <string name="auth_error_too_many_attempts">Слишком много попыток, попробуйте позже</string>
+    <string name="auth_error_network">Нет связи с сервером</string>
+    <string name="auth_error_unknown">Что-то пошло не так</string>
+</resources>

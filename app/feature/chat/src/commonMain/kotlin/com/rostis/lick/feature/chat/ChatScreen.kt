@@ -17,6 +17,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.rostis.lick.feature.chat.resources.Res
+import com.rostis.lick.feature.chat.resources.chat_back
+import com.rostis.lick.feature.chat.resources.chat_title
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -31,8 +35,8 @@ fun ChatScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Чат") },
-                navigationIcon = { TextButton(onClick = onBack) { Text("Назад") } },
+                title = { Text(stringResource(Res.string.chat_title)) },
+                navigationIcon = { TextButton(onClick = onBack) { Text(stringResource(Res.string.chat_back)) } },
             )
         },
     ) { padding ->

@@ -13,6 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.rostis.lick.feature.chatlist.resources.Res
+import com.rostis.lick.feature.chatlist.resources.chatlist_no_messages
+import com.rostis.lick.feature.chatlist.resources.chatlist_title
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -22,12 +26,12 @@ fun ChatListScreen(
     viewModel: ChatListViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    Scaffold(topBar = { TopAppBar(title = { Text("Чаты") }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(Res.string.chatlist_title)) }) }) { padding ->
         LazyColumn(contentPadding = padding) {
             items(state.chats, key = { it.id }) { chat ->
                 ListItem(
                     headlineContent = { Text(chat.title) },
-                    supportingContent = { Text(chat.lastMessageText ?: "Нет сообщений", maxLines = 1) },
+                    supportingContent = { Text(chat.lastMessageText ?: stringResource(Res.string.chatlist_no_messages), maxLines = 1) },
                     trailingContent = { if (chat.unreadCount > 0) Text(chat.unreadCount.toString()) },
                     modifier = Modifier.clickable { onChatClick(chat.id) },
                 )

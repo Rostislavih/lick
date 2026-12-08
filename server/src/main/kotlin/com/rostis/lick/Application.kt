@@ -1,5 +1,6 @@
 package com.rostis.lick
 
+import com.rostis.lick.protocol.ErrorCodes
 import com.rostis.lick.auth.AuthService
 import com.rostis.lick.auth.PasswordHasher
 import com.rostis.lick.auth.RefreshTokenRepository
@@ -56,13 +57,13 @@ fun Application.module() {
         exception<UnauthorizedException> { call, e -> call.respond(HttpStatusCode.Unauthorized, ApiError(e.code)) }
         exception<ConflictException> { call, e -> call.respond(HttpStatusCode.Conflict, ApiError(e.code)) }
         // Битый JSON или не хватает поля в теле — ошибка клиента, а не 500
-        exception<BadRequestException> { call, _ -> call.respond(HttpStatusCode.BadRequest, ApiError("bad_request")) }
+        exception<BadRequestException> { call, _ -> call.respond(HttpStatusCode.BadRequest, ApiError(ErrorCodes.BAD_REQUEST)) }
         exception<ForbiddenException> { call, e -> call.respond(HttpStatusCode.Forbidden, ApiError(e.code)) }
         exception<NotFoundException> { call, e -> call.respond(HttpStatusCode.NotFound, ApiError(e.code)) }
         exception<ValidationException> { call, e -> call.respond(HttpStatusCode.BadRequest, ApiError(e.code)) }
         exception<Throwable> { call, e ->
             call.application.log.error("Unhandled", e)
-            call.respond(HttpStatusCode.InternalServerError, ApiError("internal"))
+            call.respond(HttpStatusCode.InternalServerError, ApiError(ErrorCodes.INTERNAL))
         }
     }
 

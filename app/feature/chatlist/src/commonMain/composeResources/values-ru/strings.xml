@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chatlist_title">Чаты</string>
+    <string name="chatlist_no_messages">Нет сообщений</string>
+</resources>

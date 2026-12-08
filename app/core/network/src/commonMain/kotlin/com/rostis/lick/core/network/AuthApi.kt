@@ -1,5 +1,6 @@
 package com.rostis.lick.core.network
 
+import com.rostis.lick.protocol.ApiPaths
 import com.rostis.lick.protocol.AuthTokens
 import com.rostis.lick.protocol.LoginRequest
 import io.ktor.client.HttpClient
@@ -10,5 +11,5 @@ import io.ktor.client.request.setBody
 class AuthApi(private val client: HttpClient) {
 
     suspend fun login(request: LoginRequest): ApiResult<AuthTokens> =
-        apiCall { client.post("/api/auth/login") { setBody(request) } }
+        apiCall { client.post(ApiPaths.LOGIN) { setBody(request) } }
 }

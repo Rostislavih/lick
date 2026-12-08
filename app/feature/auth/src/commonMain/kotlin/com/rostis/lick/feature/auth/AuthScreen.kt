@@ -21,6 +21,19 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.rostis.lick.data.AuthError
+import com.rostis.lick.feature.auth.resources.Res
+import com.rostis.lick.feature.auth.resources.auth_error_invalid_credentials
+import com.rostis.lick.feature.auth.resources.auth_error_invalid_input
+import com.rostis.lick.feature.auth.resources.auth_error_network
+import com.rostis.lick.feature.auth.resources.auth_error_too_many_attempts
+import com.rostis.lick.feature.auth.resources.auth_error_unknown
+import com.rostis.lick.feature.auth.resources.auth_error_username_taken
+import com.rostis.lick.feature.auth.resources.auth_logging_in
+import com.rostis.lick.feature.auth.resources.auth_login
+import com.rostis.lick.feature.auth.resources.auth_password
+import com.rostis.lick.feature.auth.resources.auth_username
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -40,31 +53,31 @@ fun AuthScreen(
         OutlinedTextField(
             value = state.username,
             onValueChange = viewModel::onUsernameChange,
-            label = { Text("Логин") },
+            label = { Text(stringResource(Res.string.auth_username)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
         OutlinedTextField(
             value = state.password,
             onValueChange = viewModel::onPasswordChange,
-            label = { Text("Пароль") },
+            label = { Text(stringResource(Res.string.auth_password)) },
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             modifier = Modifier.fillMaxWidth(),
         )
-        state.error?.let { Text(it.toText(), color = MaterialTheme.colorScheme.error) }
+        state.error?.let { Text(stringResource(it.toStringResource()), color = MaterialTheme.colorScheme.error) }
         Button(onClick = viewModel::onLoginClick, enabled = !state.isLoading, modifier = Modifier.fillMaxWidth()) {
-            Text(if (state.isLoading) "Входим…" else "Войти")
+            Text(stringResource(if (state.isLoading) Res.string.auth_logging_in else Res.string.auth_login))
         }
     }
 }
 
-private fun AuthError.toText(): String = when (this) {
-    AuthError.InvalidCredentials -> "Неверный логин или пароль"
-    AuthError.UsernameTaken -> "Логин уже занят"
-    AuthError.InvalidInput -> "Проверьте логин и пароль"
-    AuthError.TooManyAttempts -> "Слишком много попыток, попробуйте позже"
-    AuthError.Network -> "Нет связи с сервером"
-    AuthError.Unknown -> "Что-то пошло не так"
+private fun AuthError.toStringResource(): StringResource = when (this) {
+    AuthError.InvalidCredentials -> Res.string.auth_error_invalid_credentials
+    AuthError.UsernameTaken -> Res.string.auth_error_username_taken
+    AuthError.InvalidInput -> Res.string.auth_error_invalid_input
+    AuthError.TooManyAttempts -> Res.string.auth_error_too_many_attempts
+    AuthError.Network -> Res.string.auth_error_network
+    AuthError.Unknown -> Res.string.auth_error_unknown
 }

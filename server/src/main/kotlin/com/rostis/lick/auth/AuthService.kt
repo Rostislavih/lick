@@ -1,5 +1,6 @@
 package com.rostis.lick.auth
 
+import com.rostis.lick.protocol.ErrorCodes
 import com.rostis.lick.ConflictException
 import com.rostis.lick.NotFoundException
 import com.rostis.lick.UnauthorizedException
@@ -31,12 +32,12 @@ class AuthService(
         val username = normalizeUsername(request.username)
         validatePassword(request.password)
         val displayName = request.displayName?.trim()?.takeIf { it.isNotEmpty() } ?: username
-        if (displayName.length > MAX_DISPLAY_NAME) throw ValidationException("display_name_too_long")
+        if (displayName.length > MAX_DISPLAY_NAME) throw ValidationException(ErrorCodes.DISPLAY_NAME_TOO_LONG)
 
         // Медленный bcrypt — до транзакции: соединение из пула не простаивает 0,3 секунды
         val hash = withContext(Dispatchers.Default) { hasher.hash(request.password) }
         return db.dbQuery {
-            val userId = users.create(username, displayName, hash) ?: throw ConflictException("username_taken")
+            val userId = users.create(username, displayName, hash) ?: throw ConflictException(ErrorCodes.USERNAME_TAKEN)
             startSession(userId, request.deviceName)
         }
     }
@@ -53,7 +54,7 @@ class AuthService(
             }
         }
         // Один и тот же код для «нет такого» и «пароль не тот»: не подсказываем, какие логины есть
-        if (!ok || credentials == null) throw UnauthorizedException("invalid_credentials")
+        if (!ok || credentials == null) throw UnauthorizedException(ErrorCodes.INVALID_CREDENTIALS)
         return db.dbQuery { startSession(credentials.userId, request.deviceName) }
     }
 
@@ -66,12 +67,12 @@ class AuthService(
                 newExpiresAt = refreshExpiresAt(),
                 now = now(),
             )
-        } ?: throw UnauthorizedException("invalid_refresh_token")   // клиент стирает токены → экран входа
+        } ?: throw UnauthorizedException(ErrorCodes.INVALID_REFRESH_TOKEN)   // клиент стирает токены → экран входа
         return AuthTokens(tokens.accessToken(session.userId, session.sid), newRefresh, tokens.accessTtlSeconds)
     }
 
     suspend fun me(userId: Long): UserDto =
-        db.dbQuery { users.findById(userId) } ?: throw NotFoundException("user_not_found")
+        db.dbQuery { users.findById(userId) } ?: throw NotFoundException(ErrorCodes.USER_NOT_FOUND)
 
     /** Новая строка refresh_tokens = новый sid. Вызывать внутри dbQuery. */
     private fun startSession(userId: Long, deviceName: String?): AuthTokens {
@@ -90,13 +91,13 @@ class AuthService(
 
     private fun normalizeUsername(raw: String): String {
         val username = raw.trim().lowercase()   // Vasya и vasya — один пользователь
-        if (!USERNAME.matches(username)) throw ValidationException("invalid_username")
+        if (!USERNAME.matches(username)) throw ValidationException(ErrorCodes.INVALID_USERNAME)
         return username
     }
 
     private fun validatePassword(password: String) {
-        if (password.length < MIN_PASSWORD) throw ValidationException("password_too_short")
-        if (password.toByteArray().size > PasswordHasher.MAX_PASSWORD_BYTES) throw ValidationException("password_too_long")
+        if (password.length < MIN_PASSWORD) throw ValidationException(ErrorCodes.PASSWORD_TOO_SHORT)
+        if (password.toByteArray().size > PasswordHasher.MAX_PASSWORD_BYTES) throw ValidationException(ErrorCodes.PASSWORD_TOO_LONG)
     }
 
     companion object {

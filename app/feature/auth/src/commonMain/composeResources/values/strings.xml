@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Английский: язык по умолчанию (если язык устройства не найден среди values-*). -->
+<resources>
+    <string name="auth_username">Username</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_login">Log in</string>
+    <string name="auth_logging_in">Logging in…</string>
+
+    <string name="auth_error_invalid_credentials">Wrong username or password</string>
+    <string name="auth_error_username_taken">This username is already taken</string>
+    <string name="auth_error_invalid_input">Check your username and password</string>
+    <string name="auth_error_too_many_attempts">Too many attempts, try again later</string>
+    <string name="auth_error_network">No connection to the server</string>
+    <string name="auth_error_unknown">Something went wrong</string>
+</resources>

@@ -49,6 +49,8 @@ kotlin {
         }
         commonMain.dependencies {
             api(project(":core"))
+            implementation(project(":app:core:network"))    // Koin.kt собирает networkModule, ServerConfig
+            implementation(project(":app:core:database"))   // и databaseModule
             implementation(project(":app:data"))
             implementation(project(":app:feature:auth"))
             implementation(project(":app:feature:chatlist"))

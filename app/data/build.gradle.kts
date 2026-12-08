@@ -25,8 +25,9 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            api(project(":app:core:network"))
-            api(project(":app:core:database"))
+            // implementation: feature-модули видят только :data, а не HttpClient и БД
+            implementation(project(":app:core:network"))
+            implementation(project(":app:core:database"))
             api(libs.kotlinx.coroutinesCore)
             implementation(project.dependencies.platform(libs.koin.bom))
             implementation(libs.koin.core)

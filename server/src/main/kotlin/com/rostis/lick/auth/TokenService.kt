@@ -1,5 +1,6 @@
 package com.rostis.lick.auth
 
+import com.rostis.lick.protocol.ErrorCodes
 import com.auth0.jwt.JWT
 import com.auth0.jwt.JWTVerifier
 import com.auth0.jwt.algorithms.Algorithm
@@ -68,7 +69,7 @@ class TokenService(private val config: JwtConfig, private val clock: Clock = Clo
             if (userId != null && sid != null) UserPrincipal(userId, sid) else null
         }
         // Без токена, с битым или с истёкшим — один ответ: клиент идёт в /refresh
-        jwt.challenge { _, _ -> call.respond(HttpStatusCode.Unauthorized, ApiError("unauthorized")) }
+        jwt.challenge { _, _ -> call.respond(HttpStatusCode.Unauthorized, ApiError(ErrorCodes.UNAUTHORIZED)) }
     }
 
     companion object {
