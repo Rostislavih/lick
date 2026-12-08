@@ -20,6 +20,7 @@ enum class AuthError {
     InvalidCredentials,  // 401 на login
     UsernameTaken,       // 409 на register
     InvalidInput,        // 400: короткий пароль, плохой username
+    TooManyAttempts,     // 429: сработал лимит запросов по IP
     Network,             // нет связи
     Unknown,
 }

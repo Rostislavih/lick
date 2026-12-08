@@ -1,7 +1,7 @@
 package com.rostis.lick.auth
 
 import com.auth0.jwt.JWT
-import com.rostis.lick.ApiError
+import com.rostis.lick.protocol.ApiError
 import com.rostis.lick.config.JwtConfig
 import com.rostis.lick.db.TestPostgres
 import com.rostis.lick.jsonClient

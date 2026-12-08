@@ -3,7 +3,7 @@ package com.rostis.lick.auth
 import com.auth0.jwt.JWT
 import com.auth0.jwt.JWTVerifier
 import com.auth0.jwt.algorithms.Algorithm
-import com.rostis.lick.ApiError
+import com.rostis.lick.protocol.ApiError
 import com.rostis.lick.config.JwtConfig
 import io.ktor.http.*
 import io.ktor.server.auth.jwt.*

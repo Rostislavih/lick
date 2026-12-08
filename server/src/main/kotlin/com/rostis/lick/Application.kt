@@ -10,6 +10,7 @@ import com.rostis.lick.auth.meRoutes
 import com.rostis.lick.config.AppConfig
 import com.rostis.lick.db.LickDatabase
 import com.rostis.lick.db.Migrations
+import com.rostis.lick.protocol.ApiError
 import com.rostis.lick.protocol.LickJson
 import io.ktor.http.*
 import io.ktor.http.ContentType.Application.Json

@@ -64,6 +64,7 @@ private fun AuthError.toText(): String = when (this) {
     AuthError.InvalidCredentials -> "Неверный логин или пароль"
     AuthError.UsernameTaken -> "Логин уже занят"
     AuthError.InvalidInput -> "Проверьте логин и пароль"
+    AuthError.TooManyAttempts -> "Слишком много попыток, попробуйте позже"
     AuthError.Network -> "Нет связи с сервером"
     AuthError.Unknown -> "Что-то пошло не так"
 }
