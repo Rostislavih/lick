@@ -23,7 +23,7 @@ class AuthApiTest {
     private val jsonHeaders = headersOf(HttpHeaders.ContentType, "application/json")
 
     private fun api(handler: MockRequestHandler) =
-        AuthApi(createHttpClient(ServerConfig("http://localhost:8080"), MockEngine(handler)))
+        AuthApi(createHttpClient(ServerConfig("http://localhost:8080"), InMemoryTokenStorage(), MockEngine(handler)))
 
     @Test
     fun loginSendsJsonAndParsesTokens() = runTest {

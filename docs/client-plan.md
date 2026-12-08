@@ -4,7 +4,7 @@
 <!-- Обновлять в конце каждой сессии. Коротко: что сделано, что сейчас, что блокирует. -->
 - 04.12.2026: **волна 0 готова.** Модули созданы, Koin + навигация + тема; на фейках проходит путь вход (demo / password) → список чатов → чат. Проверено на эмуляторе Android; iOS компилируется на Windows; jvm-тесты зелёные (12). Добавлен CI `.github/workflows/client.yml`, в GitHub ещё не запускался (нужен push).
 - 05.12.2026: перешли в **режим учёбы** (см. раздел ниже): шаги последовательно, без параллельных агентов. Сейчас: разбор волны 0, часть 1.
-- 08.12.2026: разборы 2–3 пройдены; волна 1: шаги 1 (AuthApi.login) и 2 (ApiResult → AuthError; ApiError перенесён в :core/protocol) готовы; все строки UI в Compose resources (en по умолчанию + ru); коды ошибок и пути API — константы в :core/protocol (ErrorCodes, ApiPaths); :data подключает network/database через implementation. Следующий: шаг 3, Bearer-токен.
+- 08.12.2026: разборы 2–3 пройдены; волна 1: шаги 1 (AuthApi.login) и 2 (ApiResult → AuthError; ApiError перенесён в :core/protocol) готовы; все строки UI в Compose resources (en по умолчанию + ru); коды ошибок и пути API — константы в :core/protocol (ErrorCodes, ApiPaths); :data подключает network/database через implementation. Шаг 3 (Bearer через плагин Auth, токен из TokenStorage без кэша) готов. Следующий: шаг 4, refresh при 401.
 - Заметки для волны 1: A — Android по `http://` требует `usesCleartextTraffic` или network security config; тесты гоняем на jvm (`:модуль:jvmTest`), это быстрее всего.
 - Сервер: сделаны шаги 0–3, следующий шаг 4 (личные чаты).
 - Блокеры: нет Mac (iOS только компиляция).
@@ -18,7 +18,7 @@
 Шаги волны 1 (заменяют параллельные A–D ниже):
 - [x] 1. Ktor: запрос login + тест с MockEngine
 - [x] 2. Ошибки сервера → `AuthError`
-- [ ] 3. Bearer-токен в заголовке
+- [x] 3. Bearer-токен в заголовке
 - [ ] 4. Refresh при 401
 - [ ] 5. Реальный `AuthRepository`, вход на живом сервере
 - [ ] 6. SQLDelight: `chats`
