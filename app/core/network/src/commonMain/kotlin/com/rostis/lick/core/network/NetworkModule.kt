@@ -6,4 +6,5 @@ import org.koin.dsl.module
 val networkModule = module {
     single<TokenStorage> { InMemoryTokenStorage() }
     single { createHttpClient(get()) }
+    single { AuthApi(get()) }
 }
